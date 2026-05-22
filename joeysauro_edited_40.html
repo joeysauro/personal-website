@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joey Sauro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --tan: #C4A882;
+    --dark: #1C1C1A;
+    --espresso: #2C1A0E;
+    --cream: #E8DCC8;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', sans-serif;
+  }
+
+  body { font-family: var(--sans); background: var(--tan); color: var(--espresso); }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.75rem 3rem;
+    border-bottom: 0.5px solid rgba(44,26,14,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--tan);
+    transition: background 0.3s;
+  }
+  nav.dark-disabled {
+    background: var(--dark);
+    border-bottom-color: rgba(232,220,200,0.1);
+  }
+  .nav-logo {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  nav.dark-disabled .nav-logo { color: var(--cream); }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    opacity: 0.6;
+    transition: opacity 0.2s, color 0.3s;
+    cursor: pointer;
+  }
+  nav.dark-disabled .nav-links a { color: var(--cream); }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links a.active { opacity: 1; }
+
+  /* PAGES */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── HOME ── */
+  #home { background: var(--tan); }
+  .home-hero {
+    min-height: calc(100vh - 65px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 3rem;
+  }
+  .home-hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 400;
+    color: var(--espresso);
+    letter-spacing: 0.04em;
+    text-align: center;
+    opacity: 0.85;
+    animation: fadeUp 1.2s ease forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 0.85; transform: translateY(0); }
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--tan); }
+  .about-hero { padding: 3.5rem 3rem 2rem; text-align: center; }
+  .page-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    opacity: 0.4;
+    margin-bottom: 2.5rem;
+  }
+  .photo-strip-wrap {
+    overflow-x: auto;
+    margin: 0 -3rem 3rem;
+    padding: 0 3rem;
+    scrollbar-width: none;
+  }
+  .photo-strip-wrap::-webkit-scrollbar { display: none; }
+  .photo-strip {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    padding-bottom: 0.5rem;
+  }
+  .strip-photo {
+    height: 220px;
+    background: rgba(44,26,14,0.08);
+    border: 1.5px solid rgba(44,26,14,0.25);
+    border-radius: 2px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 10px 12px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .strip-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .strip-photo span {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    opacity: 0.35;
+    position: relative;
+    z-index: 1;
+  }
+  .bio-sections {
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+  }
+  .bio-block label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    opacity: 0.4;
+    margin-bottom: 0.6rem;
+  }
+  .bio-block p {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--espresso);
+    line-height: 1.75;
+    opacity: 0.8;
+  }
+  .divider { border: none; border-top: 0.5px solid rgba(44,26,14,0.12); margin: 0 3rem; }
+  .image-blocks { padding: 3rem; display: flex; flex-direction: column; gap: 3rem; }
+  .image-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .img-ph {
+    background: rgba(44,26,14,0.08);
+    border: 1.5px solid rgba(44,26,14,0.25);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .img-ph img {
+    width: 25%;
+    height: auto;
+    display: block;
+  }
+  .img-caption label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    opacity: 0.4;
+    margin-bottom: 0.75rem;
+  }
+  .img-caption h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--espresso);
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+  }
+  .img-caption p { font-size: 13px; color: var(--espresso); opacity: 0.55; line-height: 1.7; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--tan); }
+  .projects-header { padding: 3.5rem 3rem 2rem; text-align: center; }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    padding: 1rem 3rem 4rem;
+  }
+  .proj-card {
+    position: relative;
+    aspect-ratio: 4/3;
+    background: rgba(44,26,14,0.08);
+    border: 1.5px solid rgba(44,26,14,0.25);
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .proj-card:hover .proj-overlay { opacity: 1; }
+  .proj-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(44,26,14,0.42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .proj-overlay span {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--tan); }
+  .contact-wrap { max-width: 520px; margin: 0 auto; padding: 3.5rem 3rem 5rem; }
+  .contact-wrap .page-label { text-align: center; }
+  .contact-head {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--espresso);
+    line-height: 1.4;
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+  .contact-head em { font-style: italic; }
+  .form-group { margin-bottom: 1.75rem; }
+  .form-group label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    opacity: 0.45;
+    margin-bottom: 0.6rem;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: #fff;
+    border: none;
+    border-radius: 2px;
+    padding: 0.85rem 1rem;
+    font-size: 15px;
+    font-family: var(--serif);
+    color: var(--espresso);
+    outline: none;
+    resize: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--espresso); opacity: 0.25; }
+  .form-group textarea { min-height: 120px; }
+  .submit-btn {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    background: transparent;
+    border: 0.5px solid rgba(44,26,14,0.35);
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .submit-btn:hover { background: rgba(44,26,14,0.08); }
+
+  /* ── SAURO CREATIVE ── */
+  #sauro { background: var(--tan); }
+  #sauro .sc-content { background: var(--dark); }
+  .sc-hero { padding: 5rem 3rem 4rem; max-width: 640px; }
+  .sc-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.35;
+    margin-bottom: 1.5rem;
+  }
+  .sc-hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+  }
+  .sc-hero h1 em { font-style: italic; }
+  .sc-hero p { font-size: 14px; color: var(--cream); opacity: 0.5; line-height: 1.85; max-width: 480px; }
+  .sc-divider { border: none; border-top: 0.5px solid rgba(232,220,200,0.08); margin: 0 3rem; }
+  .sc-section { padding: 3.5rem 3rem; }
+  .sc-section-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.3;
+    margin-bottom: 2rem;
+  }
+  .steps { display: flex; flex-direction: column; }
+  .step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 0.5px solid rgba(232,220,200,0.07);
+    align-items: start;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num { font-size: 11px; color: var(--cream); opacity: 0.2; padding-top: 2px; }
+  .step h3 { font-size: 14px; font-weight: 500; color: var(--cream); margin-bottom: 0.4rem; }
+  .step p { font-size: 13px; color: var(--cream); opacity: 0.45; line-height: 1.7; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(232,220,200,0.07);
+    border: 0.5px solid rgba(232,220,200,0.07);
+  }
+  .service-item { background: var(--dark); padding: 1.5rem; }
+  .service-item h3 { font-size: 13px; font-weight: 500; color: var(--cream); margin-bottom: 0.4rem; }
+  .service-item p { font-size: 12px; color: var(--cream); opacity: 0.38; line-height: 1.6; }
+  .pricing-card {
+    background: rgba(232,220,200,0.04);
+    border: 0.5px solid rgba(232,220,200,0.1);
+    padding: 2.5rem;
+  }
+  .pricing-card h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+  .pricing-card h2 em { font-style: italic; }
+  .pricing-card p { font-size: 14px; color: var(--cream); opacity: 0.45; line-height: 1.8; margin-bottom: 2rem; }
+  .sc-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--cream);
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .sc-cta:hover { opacity: 0.85; }
+  .faq-list { display: flex; flex-direction: column; }
+  .faq-item { padding: 1.5rem 0; border-bottom: 0.5px solid rgba(232,220,200,0.07); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-item h3 { font-size: 14px; font-weight: 500; color: var(--cream); margin-bottom: 0.6rem; }
+  .faq-item p { font-size: 13px; color: var(--cream); opacity: 0.45; line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    padding: 1.5rem 3rem;
+    border-top: 0.5px solid rgba(44,26,14,0.12);
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    align-items: center;
+  }
+  footer.dark-disabled { border-top-color: rgba(232,220,200,0.08); }
+  .footer-copy { font-size: 11px; color: var(--espresso); opacity: 0.4; letter-spacing: 0.06em; }
+  footer.dark-disabled .footer-copy { color: var(--cream); opacity: 0.25; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 11px; opacity: 0.4; }
+  footer.dark-disabled .footer-links a { color: var(--cream); }
+  .footer-links a:hover { opacity: 0.8; }
+
+  /* ── RESPONSIVE ── */
+
+  /* Tablet (768px and below) */
+  @media (max-width: 768px) {
+    nav { padding: 1.25rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .nav-links a { font-size: 10px; }
+    .home-hero { padding: 3rem 1.5rem; }
+    .about-hero { padding: 2.5rem 1.5rem 1.5rem; }
+    .image-blocks { padding: 2rem 1.5rem; gap: 2.5rem; }
+    .image-row { grid-template-columns: 1fr; gap: 1.5rem; }
+    .divider { margin: 0 1.5rem; }
+    .proj-grid { grid-template-columns: 1fr 1fr; padding: 1rem 1.5rem 3rem; gap: 1rem; }
+    .projects-header { padding: 2.5rem 1.5rem 1.5rem; }
+    .contact-wrap { padding: 2.5rem 1.5rem 4rem; }
+    .sc-hero { padding: 3.5rem 1.5rem 3rem; }
+    .sc-section { padding: 2.5rem 1.5rem; }
+    footer { padding: 1.25rem 1.5rem; }
+    .footer-links { gap: 1rem; }
+  }
+
+  /* Mobile (480px and below) */
+  @media (max-width: 480px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 9px; letter-spacing: 0.08em; }
+    .nav-logo { font-size: 11px; }
+    .home-hero h1 { font-size: clamp(26px, 8vw, 40px); }
+    .about-hero { padding: 2rem 1.25rem 1rem; }
+    .image-blocks { padding: 1.5rem 1.25rem; gap: 2rem; }
+    .image-row { grid-template-columns: 1fr; }
+    .img-caption h3 { font-size: 17px; }
+    .proj-grid { grid-template-columns: 1fr; padding: 1rem 1.25rem 3rem; }
+    .projects-header { padding: 2rem 1.25rem 1.25rem; }
+    .contact-wrap { padding: 2rem 1.25rem 3rem; }
+    .contact-head { font-size: 22px; }
+    .sc-hero { padding: 2.5rem 1.25rem 2rem; }
+    .sc-hero h1 { font-size: clamp(26px, 8vw, 40px); }
+    .sc-section { padding: 2rem 1.25rem; }
+    footer { padding: 1rem 1.25rem; flex-wrap: wrap; gap: 0.75rem; }
+    .footer-copy { width: 100%; text-align: center; }
+    .footer-links { width: 100%; justify-content: center; gap: 1rem; }
+    footer span[onclick] { position: static !important; transform: none !important; }
+  }
+  #sauro { transition: opacity 0.6s ease; }
+  .sc-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.4;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .sc-back-btn:hover { opacity: 0.8; }
+  @keyframes chrome-shine {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="main-nav" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;">
+  <span class="nav-logo" onclick="showPage('home')">Joey Sauro</span>
+  <div class="nav-links" style="justify-content:center;">
+    <a onclick="showPage('about')" data-page="about">About</a>
+    <a onclick="showPage('projects')" data-page="projects">Projects</a>
+  </div>
+  <div style="display:flex;justify-content:flex-end;">
+    <a onclick="showPage('sauro')" data-page="sauro" style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;background:linear-gradient(90deg,#888 0%,#ccc 25%,#fff 50%,#ccc 75%,#888 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:chrome-shine 3s linear infinite;cursor:pointer;">Sauro Creative</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="home">
+  <div class="home-hero">
+    <h1>Bringing ideas to life.</h1>
+  </div>
+  <footer>
+    <span class="footer-copy">© 2026 Joey Sauro | Sauro Creative. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/joeesauro/" target="_blank">Instagram</a>
+      <a href="https://www.linkedin.com/in/joeysauro/" target="_blank">LinkedIn</a>
+      
+    </div>
+  </footer>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="about">
+
+  <!-- ABOUT INTERNAL NAV -->
+  <div id="about-subnav" style="display:flex;justify-content:center;gap:2.5rem;padding:1rem 3rem;border-bottom:0.5px solid rgba(44,26,14,0.1);background:var(--tan);position:sticky;top:65px;z-index:40;">
+    <span onclick="showAboutSection('about-main')" class="about-tab active-tab" style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--espresso);cursor:pointer;opacity:1;padding-bottom:3px;border-bottom:1px solid var(--espresso);">About</span>
+    <span onclick="showAboutSection('about-work')" class="about-tab" style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--espresso);cursor:pointer;opacity:0.4;">Work</span>
+    <span onclick="showAboutSection('about-education')" class="about-tab" style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--espresso);cursor:pointer;opacity:0.4;">Education</span>
+    <span onclick="showAboutSection('about-inspirations')" class="about-tab" style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--espresso);cursor:pointer;opacity:0.4;">Inspirations</span>
+  </div>
+
+  <!-- ABOUT MAIN -->
+  <div id="about-main" class="about-section">
+  <div class="about-hero">
+    <p class="page-label">About</p>
+    <div style="width:100%;max-height:520px;overflow:hidden;margin-bottom:2.5rem;">
+      <img src="images/arms_crossed.jpg" alt="Joey Sauro" style="width:100%;height:520px;object-fit:cover;object-position:center 20%;display:block;">
+    </div>
+    <div style="max-width:600px;margin:0 auto;padding:0 3rem 3rem;text-align:center;">
+      <p style="font-family:var(--serif);font-size:18px;color:var(--espresso);line-height:1.7;font-style:italic;">— intro coming soon —</p>
+    </div>
+  </div>
+  <hr class="divider">
+  <div class="image-blocks">
+    <div class="image-row">
+      <div class="img-ph" style="padding:0;"><img src="images/image1.jpg" alt="Joe Sauro in the Washington Post" style="width:100%;height:100%;object-fit:cover;border-radius:2px;"></div>
+      <div class="img-caption">
+        <label>My grandfather</label>
+        <h3>The person who shaped me most.</h3>
+        <p>He came from Ripabottoni — a small town in south-central Italy — at 14 years old, with almost nothing. By the time he was opening his own tailoring business on L Street NW in Washington D.C., he had dressed presidents, senators, and three members of the Redskins. Not because he chased those rooms, but because he cared deeply about the work.</p>
+        <p style="margin-top:1rem;">Joe Sauro spent 43 years as a tailor in Washington. He measured carefully, refined patiently, and made things that truly fit the person. Precision mattered. Presentation mattered. Relationships mattered. The <em>Washington Post</em> called him D.C.'s power tailor. He would have just called it doing his job well.</p>
+        <p style="margin-top:1rem;">Growing up around that shaped things I didn't have words for at the time — the instinct to read a room, to care about detail, to take pride in how something is made and how it makes someone feel. The Italian household rhythm of warmth, hard work, conversation, and quiet elegance wasn't a lesson. It was just the air.</p>
+        <p style="margin-top:1rem;">There's a direct line between his work and mine, even if the medium looks different. What I'm drawn to in creative direction — the tactile quality, the intentionality, the idea that something should genuinely fit the person it's made for — traces back to watching him work. Craftsmanship over hype. Relationships over transactions. Building slowly and earning trust through consistency.</p>
+        <p style="margin-top:1rem;">Different medium. Same underlying energy.</p>
+      </div>
+    </div>
+    <div class="image-row">
+      <div class="img-ph" style="padding:0;"><img src="images/image2.jpg" alt="Roden Crater" style="width:100%;height:100%;object-fit:cover;border-radius:2px;"></div>
+      <div class="img-caption">
+        <label>Roden Crater</label>
+        <h3>On light, silence, and finding your direction.</h3>
+        <p>Junior year of high school, I visited <a href="https://rodencrater.com/" target="_blank" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Roden Crater</a> with a friend who happens to be <a href="https://jamesturrell.com/" target="_blank" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">James Turrell</a>'s nephew. I didn't go knowing it would change anything. But walking into that environment — the scale, the stillness, the way light behaved like something alive — something shifted. It wasn't like seeing art. It was more like stepping into a completely different way of thinking about space and intention.</p>
+        <p style="margin-top:1rem;">The desert stayed with me long after the trip ended. Not as an image but as a feeling. One of those rare moments where your internal world and the world around you suddenly match.</p>
+        <p style="margin-top:1rem;">A lot of what shows up in my work now — the earth tones, the restraint, the obsession with atmosphere over noise — traces back to what I felt there. Roden Crater isn't just a place I visited. It's become something closer to a compass point. And James Turrell — the way he builds environments that change perception rather than demand attention — is still one of the clearest articulations of what I'm trying to do in my own work.</p>
+        <p style="margin-top:1rem;">More recently that feeling has turned into a direction. Flagstaff, the Crater, the idea of building something slowly and from the ground up — it keeps reappearing. Less like a dream, more like where I'm actually headed.</p>
+      </div>
+    </div>
+    <div class="image-row">
+      <div class="img-ph" style="padding:0;"><img src="images/image3.jpg" alt="Joey Sauro ASU Graduation" style="width:100%;height:100%;object-fit:cover;border-radius:2px;"></div>
+      <div class="img-caption">
+        <label>ASU graduation</label>
+        <h3>Where it all started.</h3>
+        <p>I almost didn't finish. Sophomore year I was close to walking away — two years of gen ed requirements before getting to the actual work felt like the wrong pace for the way my mind moves. I stayed. Looking back I understand it. At the time it just felt like friction.</p>
+        <p style="margin-top:1rem;">I ended up on the Dean's List four times and kept a scholarship for all four years — not because the system suddenly made sense, but because I figured out how to work within it while building something else on the side.</p>
+        <p style="margin-top:1rem;">What ASU gave me wasn't really the BS in Marketing. It was two educations at once — the formal one, which sharpened how I pitch, communicate, and build relationships. And a quieter one, where I slowly realized I'm not wired for a conventional corporate path.</p>
+        <p style="margin-top:1rem;">Instead of rejecting business I started trying to merge it with something that actually meant something. ASU didn't hand me a direction. It helped me rule enough out that I could finally see one.</p>
+      </div>
+    </div>
+  </div>
+  <div style="padding: 3rem; text-align: center; border-top: 1px solid rgba(28,28,26,0.1); margin-top: 1rem;">
+    <p style="font-family: var(--serif); font-size: 18px; color: var(--espresso); font-style: italic; cursor: pointer;" onclick="showPage('contact')">If any of this resonates — or if you're working on something and think there might be alignment — I'd love to hear from you.</p>
+  </div>
+  </div><!-- end about-main -->
+
+  <!-- WORK SECTION -->
+  <div id="about-work" class="about-section" style="display:none;">
+    <div class="about-hero">
+      <p class="page-label">Work</p>
+    </div>
+    <div style="max-width:600px;margin:0 auto;padding:2rem 3rem 4rem;">
+      <p style="font-family:var(--serif);font-size:17px;color:var(--espresso);opacity:0.8;line-height:1.85;margin-bottom:1.25rem;">My first job was at Fenwick Islander Bicycle Shop on the Maryland coast — I walked in and applied because I was obsessed with bikes. What I didn't expect was that a beach-town summer job would teach me something I'm still chasing: that work can directly shape how people feel.</p>
+      <p style="font-family:var(--serif);font-size:17px;color:var(--espresso);opacity:0.8;line-height:1.85;margin-bottom:1.25rem;">From there every role added a different layer. Front of house at a restaurant taught me rhythm and anticipation. Refereeing soccer taught me composure and how to read a room under pressure. Trader Joe's was a masterclass in atmosphere, hospitality, and emotional intelligence.</p>
+      <p style="font-family:var(--serif);font-size:17px;color:var(--espresso);opacity:0.8;line-height:1.85;margin-bottom:1.25rem;">At Phoenix Rising Football Club I learned professional outreach and relationship-building. At DMC Music Branding I found the clearest bridge between everything — branding, music, psychology, and sensory experience in one role.</p>
+      <p style="font-family:var(--serif);font-size:17px;color:var(--espresso);opacity:0.8;line-height:1.85;margin-bottom:3rem;">Sauro Creative is where it all finally came together.</p>
+      <p class="page-label" style="text-align:left;margin-bottom:1.5rem;">Worked with</p>
+      <div style="display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap;opacity:0.5;">
+        <img src="images/logo-dmc.png" alt="DMC Music Branding" style="height:28px;object-fit:contain;">
+        <img src="images/logo-tj.png" alt="Trader Joe's" style="height:28px;object-fit:contain;">
+        <img src="images/logo-ussf.png" alt="US Soccer" style="height:28px;object-fit:contain;">
+        <img src="images/logo-fenwick.png" alt="Fenwick Islander" style="height:28px;object-fit:contain;">
+        <img src="images/logo-phx.png" alt="Phoenix Rising FC" style="height:28px;object-fit:contain;">
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION SECTION -->
+  <div id="about-education" class="about-section" style="display:none;">
+    <div class="about-hero">
+      <p class="page-label">Education</p>
+    </div>
+    <div style="max-width:600px;margin:0 auto;padding:2rem 3rem 4rem;display:flex;flex-direction:column;gap:3rem;">
+      <div>
+        <label style="display:block;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--espresso);opacity:0.4;margin-bottom:0.5rem;">2022 — 2026</label>
+        <h3 style="font-family:var(--serif);font-size:22px;font-weight:400;color:var(--espresso);margin-bottom:0.5rem;">Arizona State University</h3>
+        <p style="font-size:13px;color:var(--espresso);opacity:0.55;margin-bottom:1rem;">BS Marketing, concentration in Professional Sales · W. P. Carey School of Business</p>
+        <p style="font-family:var(--serif);font-size:15px;color:var(--espresso);opacity:0.7;line-height:1.75;">Dean's List — Fall 2022, Spring 2023, Spring 2025, Fall 2025. New American University Scholar, full four years. Almost didn't finish sophomore year. Glad I stayed.</p>
+      </div>
+      <hr style="border:none;border-top:0.5px solid rgba(44,26,14,0.1);">
+      <div>
+        <label style="display:block;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--espresso);opacity:0.4;margin-bottom:0.5rem;">2018 — 2022</label>
+        <h3 style="font-family:var(--serif);font-size:22px;font-weight:400;color:var(--espresso);margin-bottom:0.5rem;">James Hubert Blake High School</h3>
+        <p style="font-size:13px;color:var(--espresso);opacity:0.55;margin-bottom:1rem;">High School Diploma · Varsity Soccer Captain · Business Capstone Program</p>
+        <p style="font-family:var(--serif);font-size:15px;color:var(--espresso);opacity:0.7;line-height:1.75;">1st place — MAACO Business Project. 1st place — Cultivate Shark Tank Business Pitch, county-wide competition across 12 MCPS schools.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSPIRATIONS SECTION -->
+  <div id="about-inspirations" class="about-section" style="display:none;">
+    <div class="about-hero">
+      <p class="page-label">Inspirations</p>
+    </div>
+    <div style="max-width:600px;margin:0 auto;padding:2rem 3rem 4rem;display:flex;flex-direction:column;gap:2.5rem;">
+      <div style="border-bottom:0.5px solid rgba(44,26,14,0.1);padding-bottom:2.5rem;">
+        <h3 style="font-family:var(--serif);font-size:20px;font-weight:400;color:var(--espresso);margin-bottom:0.5rem;"><a href="https://jamesturrell.com/" target="_blank" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">James Turrell</a></h3>
+        <p style="font-size:13px;color:var(--espresso);opacity:0.55;line-height:1.7;">The way he builds environments that change perception rather than demand attention. Light as a medium. Space as an experience. The artist who made me understand that the feeling a space creates is the work.</p>
+      </div>
+      <div style="border-bottom:0.5px solid rgba(44,26,14,0.1);padding-bottom:2.5rem;">
+        <h3 style="font-family:var(--serif);font-size:20px;font-weight:400;color:var(--espresso);margin-bottom:0.5rem;">Kanye West / YEEZY</h3>
+        <p style="font-size:13px;color:var(--espresso);opacity:0.55;line-height:1.7;">Despite the controversy — the obsession with craft, the refusal to separate music from fashion from architecture from experience. The idea that everything is connected and everything communicates. A blueprint for building a world, not just a product.</p>
+      </div>
+      <div style="border-bottom:0.5px solid rgba(44,26,14,0.1);padding-bottom:2.5rem;">
+        <h3 style="font-family:var(--serif);font-size:20px;font-weight:400;color:var(--espresso);margin-bottom:0.5rem;">Dani Edgren</h3>
+        <p style="font-size:13px;color:var(--espresso);opacity:0.55;line-height:1.7;">A creative whose work feels intentional, tactile, and deeply human. A reminder that restraint and specificity are more powerful than volume.</p>
+      </div>
+      <div>
+        <h3 style="font-family:var(--serif);font-size:20px;font-weight:400;color:var(--espresso);margin-bottom:0.5rem;">Rise Music Festival</h3>
+        <p style="font-size:13px;color:var(--espresso);opacity:0.55;line-height:1.7;">The same emotional frequency I felt at Roden Crater — scale, atmosphere, collective human presence, light, and the feeling that an environment can shift how you see yourself. Proof that experiences can be transformative without being complicated.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-copy">© 2026 Joey Sauro | Sauro Creative. All rights reserved.</span>
+    <div class="footer-links"><a href="https://www.instagram.com/joeesauro/" target="_blank">Instagram</a><a href="https://www.linkedin.com/in/joeysauro/" target="_blank">LinkedIn</a></div>
+  </footer>
+</div>
+
+<!-- PROJECTS -->
+<div class="page" id="projects">
+  <div class="projects-header">
+    <p class="page-label">Projects</p>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card"><div class="proj-overlay"><span>Coming soon</span></div></div>
+    <div class="proj-card"><div class="proj-overlay"><span>Coming soon</span></div></div>
+    <div class="proj-card"><div class="proj-overlay"><span>Coming soon</span></div></div>
+    <div class="proj-card"><div class="proj-overlay"><span>Coming soon</span></div></div>
+    <div class="proj-card"><div class="proj-overlay"><span>Coming soon</span></div></div>
+    <div class="proj-card"><div class="proj-overlay"><span>Coming soon</span></div></div>
+  </div>
+  <footer>
+    <span class="footer-copy">© 2026 Joey Sauro | Sauro Creative. All rights reserved.</span>
+    <div class="footer-links"><a href="https://www.instagram.com/joeesauro/" target="_blank">Instagram</a><a href="https://www.linkedin.com/in/joeysauro/" target="_blank">LinkedIn</a></div>
+  </footer>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="contact">
+  <div class="contact-wrap">
+    <p class="page-label">Contact</p>
+    <p class="contact-head">Got an idea?<br><em>Let's make it happen.</em></p>
+    <div style="display:flex;flex-direction:column;gap:1.25rem;margin-top:2rem;">
+      <a href="mailto:joey@saurocreative.com" style="display:block;font-family:var(--sans);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--espresso);border:1px solid rgba(44,26,14,0.25);padding:1rem 1.5rem;text-align:center;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='rgba(44,26,14,0.06)'" onmouseout="this.style.background='transparent'">Send an email →</a>
+      <a href="https://calendly.com/joey-saurocreative" target="_blank" style="display:block;font-family:var(--sans);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--espresso);border:1px solid rgba(44,26,14,0.25);padding:1rem 1.5rem;text-align:center;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='rgba(44,26,14,0.06)'" onmouseout="this.style.background='transparent'">Schedule a meeting →</a>
+    </div>
+  </div>
+  <footer>
+    <span class="footer-copy">© 2026 Joey Sauro | Sauro Creative. All rights reserved.</span>
+    <div class="footer-links"><a href="https://www.instagram.com/joeesauro/" target="_blank">Instagram</a><a href="https://www.linkedin.com/in/joeysauro/" target="_blank">LinkedIn</a></div>
+  </footer>
+</div>
+
+<!-- SAURO CREATIVE -->
+<div class="page" id="sauro">
+  <div class="sc-content">
+
+  <!-- SC INTERNAL NAV -->
+  <div id="sc-page" style="display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;border-bottom:0.5px solid rgba(232,220,200,0.1);background:var(--dark);position:sticky;top:0;z-index:50;">
+    <div style="display:flex;align-items:center;gap:1.5rem;">
+      <span class="sc-back-btn" onclick="showPage('home')">← Joey Sauro</span>
+      <div style="width:1px;height:16px;background:rgba(232,220,200,0.15);"></div>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <div style="width:22px;height:22px;border:1.5px solid rgba(232,220,200,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <div style="width:7px;height:7px;background:rgba(232,220,200,0.5);border-radius:50%;"></div>
+        </div>
+        <span style="font-size:12px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream);opacity:0.9;">Sauro Creative</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:2rem;">
+      <span onclick="document.getElementById('sc-story').scrollIntoView({behavior:'smooth'})" style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream);opacity:0.45;cursor:pointer;">Story</span>
+      <span onclick="document.getElementById('sc-services').scrollIntoView({behavior:'smooth'})" style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream);opacity:0.45;cursor:pointer;">Services</span>
+      <span onclick="document.getElementById('sc-how').scrollIntoView({behavior:'smooth'})" style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream);opacity:0.45;cursor:pointer;">How it works</span>
+      <span onclick="document.getElementById('sc-faq').scrollIntoView({behavior:'smooth'})" style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream);opacity:0.45;cursor:pointer;">FAQ</span>
+      <span onclick="showPage('contact')" style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream);opacity:0.45;cursor:pointer;">Work with me</span>
+    </div>
+  </div>
+
+
+  <!-- HERO -->
+  <div class="sc-hero">
+    <h1>You bring the idea.<br><em>I'll handle the rest.</em></h1>
+    <p>We live in a world full of AI tools, templates, and generated everything. Most of it looks the same, feels the same, and means nothing. Sauro Creative exists for the ones who want something real — built by a person who actually cares.</p>
+  </div>
+  <hr class="sc-divider">
+
+
+  <!-- STORY & MISSION -->
+  <div class="sc-section" id="sc-story">
+    <p class="sc-section-label">Story & Mission</p>
+    <div style="max-width:560px;">
+      <p style="font-family:var(--serif);font-size:17px;color:var(--cream);opacity:0.7;line-height:1.85;margin-bottom:1.25rem;">Sauro Creative started from a simple observation: most creative work today feels hollow. Fast, templated, forgettable. Built to check boxes, not to mean something.</p>
+      <p style="font-family:var(--serif);font-size:17px;color:var(--cream);opacity:0.7;line-height:1.85;margin-bottom:1.25rem;">I built this to be the opposite. A practice rooted in listening, craft, and genuine human connection. Every project starts with understanding who you actually are — not just what you need delivered.</p>
+      <p style="font-family:var(--serif);font-size:17px;color:var(--cream);opacity:0.7;line-height:1.85;">The mission is simple: help people and businesses create things that feel intentional, human, and real. Not louder. Better.</p>
+    </div>
+  </div>
+  <hr class="sc-divider">
+
+
+  <!-- SERVICES -->
+  <div class="sc-section" id="sc-services">
+    <p class="sc-section-label">Services</p>
+    <div class="services-grid">
+      <div class="service-item"><h3>Brand identity</h3><p>Logo, visual language, and everything that makes you recognizable.</p></div>
+      <div class="service-item"><h3>Web design</h3><p>Sites that feel like you — not like everyone else's.</p></div>
+      <div class="service-item"><h3>Creative direction</h3><p>Big picture thinking for campaigns, launches, and moments that matter.</p></div>
+      <div class="service-item"><h3>Event production</h3><p>From concept to execution, end to end.</p></div>
+      <div class="service-item"><h3>Content & strategy</h3><p>Messaging, positioning, and the words that land.</p></div>
+      <div class="service-item"><h3>Whatever it takes</h3><p>Every project is different. If you need it, we figure it out.</p></div>
+    </div>
+  </div>
+  <hr class="sc-divider">
+
+
+  <!-- WHY CHOOSE ME -->
+  <div class="sc-section" id="sc-why">
+    <p class="sc-section-label">Why choose me</p>
+    <div class="steps">
+      <div class="step"><span class="step-num">01</span><div><h3>You get a person, not a process</h3><p>No account managers, no handoffs, no templates. You work directly with me from start to finish — someone who actually cares how it turns out.</p></div></div>
+      <div class="step"><span class="step-num">02</span><div><h3>Taste you can feel</h3><p>My perspective comes from real experience — years of paying attention to what makes environments, brands, and experiences feel alive. That instinct shows up in everything I make.</p></div></div>
+      <div class="step"><span class="step-num">03</span><div><h3>Strategy meets creativity</h3><p>I think in systems as much as aesthetics. The work looks good and functions well — because both matter.</p></div></div>
+      <div class="step"><span class="step-num">04</span><div><h3>Built for you, not for everyone</h3><p>I don't have a signature style I impose on every client. I have a process that finds yours. The result feels like you — just more intentional.</p></div></div>
+    </div>
+  </div>
+  <hr class="sc-divider">
+
+
+  <!-- HOW IT WORKS -->
+  <div class="sc-section" id="sc-how">
+    <p class="sc-section-label">How it works</p>
+    <div class="steps">
+      <div class="step"><span class="step-num">01</span><div><h3>You come with an idea</h3><p>Doesn't have to be polished. A napkin sketch, a feeling, a problem you need solved — that's enough to start.</p></div></div>
+      <div class="step"><span class="step-num">02</span><div><h3>We talk it through</h3><p>I'll ask the right questions to understand what you actually need — not just what you think you need.</p></div></div>
+      <div class="step"><span class="step-num">03</span><div><h3>I take it from there</h3><p>Strategy, design, execution — whatever it takes. You stay focused on your thing while I handle all of this.</p></div></div>
+      <div class="step"><span class="step-num">04</span><div><h3>You get something real</h3><p>Not a template. Not AI-generated filler. Something built specifically for you, from scratch.</p></div></div>
+    </div>
+  </div>
+  <hr class="sc-divider">
+
+
+  <!-- WORK -->
+  <div class="sc-section" style="background:var(--tan);">
+    <p class="sc-section-label" style="color:var(--espresso);">Work</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-top:1.5rem;">
+      <div style="aspect-ratio:4/3;background:rgba(44,26,14,0.08);border:1.5px solid rgba(44,26,14,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;"><span style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--espresso);opacity:0.3;">Coming soon</span></div>
+      <div style="aspect-ratio:4/3;background:rgba(44,26,14,0.08);border:1.5px solid rgba(44,26,14,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;"><span style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--espresso);opacity:0.3;">Coming soon</span></div>
+      <div style="aspect-ratio:4/3;background:rgba(44,26,14,0.08);border:1.5px solid rgba(44,26,14,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;"><span style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--espresso);opacity:0.3;">Coming soon</span></div>
+    </div>
+  </div>
+  <hr class="sc-divider">
+
+
+  <!-- PRICING -->
+  <div class="sc-section">
+    <p class="sc-section-label">Pricing</p>
+    <div class="pricing-card">
+      <h2>Every project is <em>different.</em></h2>
+      <p>No fixed packages, no hourly rates. We scope every project based on what it actually needs — nothing more, nothing less. Reach out and let's figure out what makes sense for you.</p>
+      <button class="sc-cta" onclick="showPage('contact')">Start a conversation →</button>
+    </div>
+  </div>
+  <hr class="sc-divider">
+
+
+  <!-- FAQ -->
+  <div class="sc-section" id="sc-faq">
+    <p class="sc-section-label">Common questions</p>
+    <div class="faq-list">
+      <div class="faq-item"><h3>Do I need to know exactly what I want?</h3><p>Not at all. Most people come with a feeling more than a plan. That's fine — figuring it out together is part of the process.</p></div>
+      <div class="faq-item"><h3>How long does a project take?</h3><p>Depends on the scope. A brand identity might take 2–4 weeks. A full launch could be 2–3 months. We'll set a timeline that works for both of us.</p></div>
+      <div class="faq-item"><h3>Do you work with small budgets?</h3><p>I work with people, not budgets. If the project is right, we'll make it work. Reach out and let's have an honest conversation.</p></div>
+      <div class="faq-item"><h3>What if I only need one thing?</h3><p>Totally fine. You don't need a full rebrand to work together. One logo, one site, one event — whatever you need.</p></div>
+    </div>
+  </div>
+
+
+  </div>
+  <footer class="dark-disabled">
+    <span class="footer-copy">© 2026 Joey Sauro | Sauro Creative. All rights reserved.</span>
+    <div class="footer-links"><a href="https://www.instagram.com/joeesauro/" target="_blank">Instagram</a><a href="https://www.linkedin.com/in/joeysauro/" target="_blank">LinkedIn</a></div>
+  </footer>
+</div>
+
+<script>
+  // Auto-open tab from URL hash
+  window.addEventListener('load', function() {
+    const hash = window.location.hash.replace('#', '');
+    if (hash && document.getElementById(hash)) {
+      showPage(hash);
+    }
+  });
+
+  function showAboutSection(sectionId) {
+    document.querySelectorAll('.about-section').forEach(s => s.style.display = 'none');
+    document.getElementById(sectionId).style.display = 'block';
+    document.querySelectorAll('.about-tab').forEach(t => {
+      t.style.opacity = '0.4';
+      t.style.borderBottom = 'none';
+    });
+    const active = document.querySelector(`[onclick="showAboutSection('${sectionId}')"]`);
+    if (active) {
+      active.style.opacity = '1';
+      active.style.borderBottom = '1px solid var(--espresso)';
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const link = document.querySelector(`.nav-links a[data-page="${id}"]`);
+    if (link) link.classList.add('active');
+    const nav = document.getElementById('main-nav');
+    if (id === 'sauro') {
+      nav.style.display = 'none';
+      document.getElementById('sc-page').style.opacity = '0';
+      setTimeout(() => { document.getElementById('sc-page').style.opacity = '1'; }, 50);
+    } else {
+      nav.style.display = 'flex';
+    }
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
